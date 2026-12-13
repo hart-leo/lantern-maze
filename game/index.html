@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯笼迷宫 Lantern Maze</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 16px;
+    background: radial-gradient(1100px 700px at 50% 18%, #1c2440 0%, #0b0e1c 62%, #060812 100%);
+    color: #f3e9d2; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    user-select: none;
+  }
+  h1 { margin: 0; font-size: 30px; letter-spacing: 4px; color: #ffd98a;
+       text-shadow: 0 0 18px rgba(255,180,60,.55); }
+  h1 small { font-size: 13px; letter-spacing: 2px; color: #b9c2e0; margin-left: 8px; }
+  #hud {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center;
+    font-size: 15px; font-variant-numeric: tabular-nums;
+    background: rgba(16,20,38,.78); border: 1px solid #39436e; border-radius: 10px;
+    padding: 8px 16px;
+  }
+  #hud b { color: #ffd98a; font-weight: 600; }
+  #hud .lbl { color: #93a0c8; margin-right: 4px; }
+  #wrap { position: relative; line-height: 0; }
+  canvas {
+    border: 2px solid #39436e; border-radius: 8px; background: #0a0d1d;
+    box-shadow: 0 14px 44px rgba(0,0,0,.6); cursor: pointer; max-width: 96vw; height: auto;
+  }
+  #overlay {
+    position: absolute; inset: 0; display: none; line-height: 1.55;
+    flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: rgba(6,8,18,.82); border-radius: 8px; text-align: center; padding: 20px;
+  }
+  #overlay h2 { margin: 0; font-size: 30px; color: #ffd98a; letter-spacing: 3px; }
+  #overlay p { margin: 0; font-size: 16px; color: #dfe4f5; white-space: pre-line; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  button {
+    font-size: 15px; padding: 8px 18px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #c98f2e; background: #2a2140; color: #ffd98a;
+  }
+  button:hover { background: #3a2d57; }
+  button:active { transform: translateY(1px); }
+  #help { font-size: 13.5px; color: #93a0c8; text-align: center; line-height: 1.7; max-width: 880px; }
+  #help b { color: #d9def2; }
+</style>
+</head>
+<body>
+  <h1>灯笼迷宫<small>LANTERN MAZE · 三关战役</small></h1>
+  <div id="hud">
+    <span><span class="lbl">关卡</span><b id="h-level">1 / 3</b></span>
+    <span><span class="lbl">时间</span><b id="h-time">0.0s</b></span>
+    <span><span class="lbl">步数</span><b id="h-steps">0</b></span>
+    <span><span class="lbl">Par 最优</span><b id="h-par">–</b></span>
+    <span><span class="lbl">效率</span><b id="h-eff">100%</b></span>
+    <span><span class="lbl">探索率</span><b id="h-explore">0%</b></span>
+    <span><span class="lbl">提示</span><b id="h-hints">0</b></span>
+    <span><span class="lbl">累计分</span><b id="h-score">0</b></span>
+    <span><span class="lbl">最佳分</span><b id="h-best">–</b></span>
+  </div>
+  <div id="wrap">
+    <canvas id="board" width="930" height="620"></canvas>
+    <div id="overlay">
+      <h2 id="ov-title">通关！</h2>
+      <p id="ov-text"></p>
+      <div class="row"><button id="ov-btn">再来一局</button></div>
+    </div>
+  </div>
+  <div class="row">
+    <button id="btn-hint">提示 (H) · +5 秒</button>
+    <button id="btn-pause">暂停 (P)</button>
+    <button id="btn-restart">重开本关 (R)</button>
+    <button id="btn-new">新战役</button>
+    <button id="btn-sound">音效：开</button>
+  </div>
+  <div id="help">
+    提着灯笼穿过三座迷宫：<b>15×11 → 21×15 → 31×21</b>，走到常亮的 <b>EXIT</b> 出口。
+    移动：<b>WASD / 方向键</b>，或<b>鼠标点击相邻格</b>。灯光照亮周围，走过的路会留在地图上；
+    雾里看不见墙，出口的光永远可见；脚印会标出你走过的路。提示会指出最短路径的下一步，但罚时 5 秒。
+    步数越接近 Par、越快、探索越少，分数越高。<b>P</b> 暂停，<b>R</b> 重开本关，<b>H</b> 提示。
+  </div>
+  <script src="maze.js"></script>
+</body>
+</html>
